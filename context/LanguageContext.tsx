@@ -13,14 +13,14 @@ interface LanguageContextType {
 const translations = {
   en: {
     hero_status: "System Initialization...",
-    hero_hook: "BRIDGING THE GAP BETWEEN PIXELS AND PNEUMATICS",
+    hero_hook: "BRIDGING THE GAP BETWEEN PIXELS AND PREDICTIONS",
     skills_title: "01 // INTEGRATED_SKILLS",
     projects_title: "02 // PROJECT_SHOWROOM",
     process_title: "03 // BUILD_PROCESS_LOG",
   },
   fr: {
     hero_status: "Initialisation du Système...",
-    hero_hook: "COMBLER L'ÉCART ENTRE LES PIXELS ET LA PNEUMATIQUE",
+    hero_hook: "COMBLER L'ÉCART ENTRE LES PIXELS ET LES PRÉDICTIONS",
     skills_title: "01 // COMPÉTENCES_INTÉGRÉES",
     projects_title: "02 // GALERIE_DE_PROJETS",
     process_title: "03 // JOURNAL_DE_CONSTRUCTION",

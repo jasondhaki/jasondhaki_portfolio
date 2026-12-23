@@ -1,9 +1,9 @@
 export const personalInfo = {
   name: "JASON DHAKI",
-  role: "Creative Engineer & CSE Student", // Or your specific focus
+  role: "AI & Full-Stack Developer, CSE Student",
   bio: {
-    intro: "Bridging hardware and software into working systems.",
-    details: "I build full-stack web platforms, mobile apps, and robotic systems, blending hardware precision with modern software to turn logic into real, tangible solutions."
+    intro: "Building AI agents, web apps and software that work.",
+    details: "I build AI agents, full-stack web platforms, and mobile apps, turning logic into real, usable software."
   },
   education: [
     {

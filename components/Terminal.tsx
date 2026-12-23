@@ -8,8 +8,8 @@ import { useState, useEffect } from "react";
  */
 const statuses = [
   "optimizing gym_levelling.apk...",
-  "initializing hardware_interface...",
-  "calibrating robotic_arm_4dof...",
+  "indexing rag_documents...",
+  "routing ai_agents...",
   "mapping anatomical_nodes...",
   "monitoring coastal_afforestation...",
   "compiling creative_logic..."

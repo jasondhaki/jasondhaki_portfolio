@@ -33,11 +33,11 @@ const siteUrl = "https://jasondhaki-dev.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Jason Dhaki | Robotics & Software Engineer",
+    default: "Jason Dhaki | AI & Full-Stack Developer",
     template: "%s | Jason Dhaki",
   },
-  description: "Exploring the intersection of pixels and pneumatics through hardware-software integration.",
-  keywords: ["Jason Dhaki", "Robotics Engineer", "Software Engineer", "Full-Stack Developer", "Portfolio", "Next.js", "React Native", "Arduino", "ROS"],
+  description: "Computer science student in Dhaka building AI agents, full-stack web apps and software.",
+  keywords: ["Jason Dhaki", "AI Developer", "Software Engineer", "Full-Stack Developer", "Portfolio", "Next.js", "React Native", "Python", "FastAPI", "RAG"],
   authors: [{ name: personalInfo.name, url: personalInfo.socials.github }],
   creator: personalInfo.name,
   alternates: {
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${personalInfo.name} | Creative Engineering Portfolio`,
+    title: `${personalInfo.name} | AI & Full-Stack Developer`,
     description: personalInfo.bio.intro,
     url: siteUrl,
     siteName: 'Jason Dhaki Portfolio',
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${personalInfo.name} | Creative Engineering Portfolio`,
+    title: `${personalInfo.name} | AI & Full-Stack Developer`,
     description: personalInfo.bio.intro,
     images: ['/og-image.png'],
   },

@@ -42,9 +42,9 @@ export default function CircuitLines({ hoveredId, links, getPosById }: Props) {
               y1={`${start.y}%`}
               x2={`${end.x}%`}
               y2={`${end.y}%`}
-              stroke="#1e293b" 
+              stroke="#7d8ca3" 
               strokeWidth="1"
-              strokeOpacity="0.2"
+              strokeOpacity="0.35"
               className="transition-all duration-500"
             />
             

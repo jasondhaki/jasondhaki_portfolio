@@ -6,9 +6,7 @@ import BioSection from "@/components/BioSection";
 import CareerTrace from "@/components/CareerTrace";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
-import Navigation from "@/components/Navigation"; 
 import Navbar from "@/components/Navbar"; 
-import CustomCursor from "@/components/CustomCursor";
 import Terminal from "@/components/Terminal";
 import ScrollIndicator from "@/components/ScrollIndicator";
 
@@ -41,12 +39,10 @@ const ProjectShowroom = dynamic(() => import("@/components/ProjectShowroom"), {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-workshop-bg text-white selection:bg-workshop-accent/30 relative overflow-x-hidden">
+    <div className="min-h-screen bg-workshop-bg text-white selection:bg-workshop-accent/30 relative overflow-x-hidden">
       
       {/* Global System Components */}
-      <CustomCursor />
       <Navbar />      {/* TOP MENU BAR */}
-      <Navigation />  {/* SIDE HUD INDICATOR */}
 
       {/* 00 // SYSTEM_START: Hero Section */}
       <section 
@@ -70,7 +66,7 @@ export default function Home() {
           
           <h1 className="text-2xl sm:text-4xl md:text-7xl font-bold tracking-tighter max-w-5xl mx-auto leading-[0.9]">
             BRIDGING THE GAP BETWEEN <br />
-            <span className="text-workshop-accent font-orbit">PIXELS</span> AND <span className="text-workshop-highlight font-orbit">PNEUMATICS</span>
+            <span className="text-workshop-accent font-orbit">PIXELS</span> AND <span className="text-workshop-highlight font-orbit">PREDICTIONS</span>
           </h1>
           
           <p className="mt-6 text-workshop-slate font-mono text-[12px] sm:text-xl tracking-widest uppercase">
@@ -132,6 +128,6 @@ export default function Home() {
       </section>
 
       <Footer />
-    </main>
+    </div>
   );
 }

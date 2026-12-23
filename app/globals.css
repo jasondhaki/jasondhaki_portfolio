@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+/* Tailwind v4 reads its theme from here; it ignores tailwind.config.ts. */
+@theme {
+  --color-workshop-bg: #0f1115;
+  --color-workshop-slate: #1e293b;
+  --color-workshop-accent: #6366f1;
+  --color-workshop-highlight: #adff2f;
+
+  /* The slate fill is too dark to read or see as a line on the charcoal
+     background, so text and borders get lighter versions. */
+  --text-color-workshop-slate: #a3b1c6;
+  --text-color-workshop-accent: #8f96ff;
+  --border-color-workshop-slate: #7d8ca3;
+}
+
 /* Define the Digital Workshop variables for easy use in CSS if needed */
 :root {
   --workshop-bg: #0f1115;

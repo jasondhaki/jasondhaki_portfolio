@@ -46,7 +46,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-32 px-6 bg-workshop-bg relative overflow-hidden">
+    <div className="py-32 px-6 bg-workshop-bg relative overflow-hidden">
       {/* Decorative Glow Layer */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-workshop-accent/5 rounded-full blur-[120px] pointer-events-none" />
       
@@ -63,7 +63,7 @@ export default function ContactSection() {
               <span className="text-workshop-highlight">THE NEXT SYSTEM?</span>
             </h2>
             <p className="text-workshop-slate font-mono text-sm max-w-md leading-relaxed pt-4">
-              Currently open to technical collaborations, full-stack opportunities, and electronics-driven projects. Let&apos;s calibrate a solution.
+              Currently open to AI projects, web apps, and full-stack opportunities. Let&apos;s calibrate a solution.
             </p>
           </div>
 
@@ -133,7 +133,7 @@ export default function ContactSection() {
                   placeholder="Your Name"
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  className="w-full bg-workshop-bg border border-workshop-slate/30 rounded-lg p-3 text-sm font-mono text-white focus:border-workshop-accent focus:ring-1 focus:ring-workshop-accent outline-none transition-all placeholder:text-workshop-slate/30"
+                  className="w-full bg-workshop-bg border border-workshop-slate/30 rounded-lg p-3 text-sm font-mono text-white focus:border-workshop-accent focus:ring-1 focus:ring-workshop-accent outline-none transition-all placeholder:text-workshop-slate/70"
                 />
               </div>
               <div className="space-y-2">
@@ -144,7 +144,7 @@ export default function ContactSection() {
                   placeholder="email@protocol.com"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="w-full bg-workshop-bg border border-workshop-slate/30 rounded-lg p-3 text-sm font-mono text-white focus:border-workshop-accent focus:ring-1 focus:ring-workshop-accent outline-none transition-all placeholder:text-workshop-slate/30"
+                  className="w-full bg-workshop-bg border border-workshop-slate/30 rounded-lg p-3 text-sm font-mono text-white focus:border-workshop-accent focus:ring-1 focus:ring-workshop-accent outline-none transition-all placeholder:text-workshop-slate/70"
                 />
               </div>
             </div>
@@ -157,7 +157,7 @@ export default function ContactSection() {
                 placeholder="Details of project or collaboration inquiry..."
                 value={formData.message}
                 onChange={(e) => setFormData({...formData, message: e.target.value})}
-                className="w-full bg-workshop-bg border border-workshop-slate/30 rounded-lg p-3 text-sm font-mono text-white focus:border-workshop-accent focus:ring-1 focus:ring-workshop-accent outline-none transition-all resize-none placeholder:text-workshop-slate/30"
+                className="w-full bg-workshop-bg border border-workshop-slate/30 rounded-lg p-3 text-sm font-mono text-white focus:border-workshop-accent focus:ring-1 focus:ring-workshop-accent outline-none transition-all resize-none placeholder:text-workshop-slate/70"
               />
             </div>
 
@@ -190,6 +190,6 @@ export default function ContactSection() {
           </form>
         </motion.div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -23,7 +23,7 @@ Interactive 3D Header: Implemented a responsive 3D wireframe environment using R
 Mouse-Tracking Physics: Added custom logic to make the hardware models subtly rotate and follow the user's cursor, creating a reactive "schematic" atmosphere.
 
 
-The Hook: Integrated the bold, typography-heavy headline: "BRIDGING THE GAP BETWEEN PIXELS AND PNEUMATICS".
+The Hook: Integrated the bold, typography-heavy headline: "BRIDGING THE GAP BETWEEN PIXELS AND PREDICTIONS".
 
 
 System Terminal: Built a live-typing status window that cycles through "build activity" messages to provide artistic charm and a sense of constant optimization.
