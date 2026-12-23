@@ -1,45 +1,19 @@
-"use client";
+import type { Content } from "@/data/content";
+import { projects } from "@/data/projects";
+import WireframeToggle from "./WireframeToggle";
 
-import { useState, useEffect } from "react";
-import { personalInfo } from "@/data/personal";
-import { Cpu, Globe } from "lucide-react";
-
-/**
- * Footer: The final "System Status" bar of the Digital Workshop.
- * Includes a live clock and professional credits.
- */
-export default function Footer() {
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date().toLocaleTimeString());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
+export default function Footer({ t }: { t: Content["footer"] }) {
+  const repo = projects.find((p) => p.id === "portfolio-web")?.repoUrl;
   return (
-    <footer className="w-full border-t border-workshop-slate/20 py-8 px-6 bg-workshop-bg">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-        
-        {/* System Diagnostics */}
-        <div className="flex items-center gap-6 font-mono text-[10px] md:text-[14px] text-workshop-slate">
-          <div className="flex items-center gap-2">
-            <Cpu size={12} className="text-workshop-accent animate-pulse" />
-            <span>ENGINE_STATUS: OPTIMAL</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Globe size={12} className="text-workshop-highlight" />
-            <span>LOCAL_TIME: {time || "00:00:00"}</span>
-          </div>
+    <footer className="border-t border-line py-8">
+      <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-muted">
+        <p>© {new Date().getFullYear()} Jason Dhaki</p>
+        <div className="flex flex-wrap items-center gap-x-8">
+          <WireframeToggle on={t.inspect} off={t.inspectOff} />
+          <a className="link inline-flex min-h-11 items-center" href={repo} target="_blank" rel="noopener noreferrer">
+            {t.source}
+          </a>
         </div>
-
-        {/* Ownership Credits */}
-        <div className="text-center md:text-right font-mono text-[10px] md:text-[14px] text-workshop-slate leading-relaxed">
-          <p>© {new Date().getFullYear()} {personalInfo.name.toUpperCase()}</p>
-          <p className="opacity-50 tracking-tighter">DESIGNED & DEVELOPED BY JASON DHAKI</p>
-        </div>
-
       </div>
     </footer>
   );

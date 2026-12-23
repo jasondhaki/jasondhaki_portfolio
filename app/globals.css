@@ -1,75 +1,135 @@
 @import "tailwindcss";
 
-/* Define the Digital Workshop variables for easy use in CSS if needed */
-:root {
-  --workshop-bg: #0f1115;
-  --workshop-slate: #1e293b;
-  --workshop-accent: #6366f1;
-  --foreground-rgb: 255, 255, 255;
+/* Tailwind v4 reads its theme from CSS. A tailwind.config.ts is ignored unless
+   it's loaded with @config, so every design token lives here. */
+@theme {
+  --color-ground: #12142b;
+  --color-raised: #1a1d3d;
+  --color-line: #383e78;
+  --color-ink: #f0f1fd;
+  --color-muted: #b0b5da;
+  --color-indigo: #6366f1;
+  --color-periwinkle: #a7aaff;
+  --color-lime: #b7f34a;
+  --color-alert: #ffb0a3;
+
+  --font-display: var(--font-chakra), "Trebuchet MS", sans-serif;
+  --font-sans: var(--font-plex), "Segoe UI", sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  /* 1. Ensure the height can grow with your content */
-  height: auto !important; 
-  min-height: 100%;
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background-color: var(--workshop-bg);
-  font-family: 'JetBrains Mono', 'Fira Code', monospace; 
-  /* 2. Changed to absolute to prevent 'fixed' position scroll-locking on some browsers */
-  position: relative; 
-  overflow-x: hidden;
-  /* 3. Essential for smooth momentum scrolling on iOS devices */
-  -webkit-overflow-scrolling: touch; 
-}
-
-/* Custom "Workshop" scrollbar [cite: 54, 67] */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--workshop-bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--workshop-slate);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--workshop-accent); /* Electric Indigo highlight [cite: 54] */
-}
-
-/* Add this to the bottom of app/globals.css */
 @layer base {
-  html, body {
-    /* Release the viewport lock */
-    height: auto !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    /* Prevent the browser from trying to handle touch gestures as something else */
-    touch-action: manipulation;
-    -webkit-overflow-scrolling: touch;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    background: var(--color-ground);
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: clip;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  p, li { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-indigo);
+    color: white;
   }
 }
 
-/* Respect the OS-level "reduce motion" preference: shortens CSS
-   transitions/animations (hover states, pulses, the scan line, etc.) to
-   near-instant. Framer Motion's JS-driven transforms are unaffected by this
-   (they don't use CSS transition/animation properties), so the 3D hero and
-   scroll-triggered reveals keep working. */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .shell { padding-inline: 2.5rem; }
+  }
+
+  .section { padding-block: clamp(4.5rem, 10vw, 8rem); }
+  .section-title { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+
+  /* The cut corner is painted rather than clipped, so focus rings stay whole. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    background: linear-gradient(225deg, transparent 0.6rem, var(--btn) 0.6rem);
+    color: var(--btn-ink);
+    cursor: pointer;
+  }
+  .btn-primary { --btn: var(--color-lime); --btn-ink: #171a08; }
+  .btn-primary:hover { --btn: #cbff66; }
+  .btn-quiet { --btn: #2b3064; --btn-ink: var(--color-ink); }
+  .btn-quiet:hover { --btn: #3a4085; }
+  .btn:disabled { opacity: 0.65; cursor: progress; }
+
+  .cut { clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 0 100%); }
+
+  /* Fades the arm out where it would pass behind the hero text. */
+  @media (min-width: 64rem) {
+    .arm-fade { mask-image: linear-gradient(to right, transparent 12%, black 42%); }
+  }
+
+  .link {
+    color: var(--color-periwinkle);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .link:hover { color: var(--color-lime); }
+
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .chevron {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+    transition: transform 150ms;
+  }
+  details[open] .chevron { transform: rotate(45deg); }
+
+  .field {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    background: var(--color-ground);
+    border: 1px solid #6a71b8;
+    color: var(--color-ink);
+  }
+  .field:focus-visible { outline-offset: 0; }
+}
+
+/* Footer toggle: outlines every box so visitors can see how the page is built. */
+.wireframe * { outline: 1px solid rgb(167 170 255 / 0.35); }
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  html {
-    scroll-behavior: auto;
   }
 }
