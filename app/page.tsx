@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from 'next/dynamic';
-import { personalInfo } from "@/data/personal";
+import { personalInfo, personalInfoFr } from "@/data/personal";
+import { useLanguage } from "@/context/LanguageContext";
 import BioSection from "@/components/BioSection";
 import CareerTrace from "@/components/CareerTrace";
 import Footer from "@/components/Footer";
@@ -38,6 +39,7 @@ const ProjectShowroom = dynamic(() => import("@/components/ProjectShowroom"), {
 // Note: ProcessTimeline import removed to streamline the bundle
 
 export default function Home() {
+  const { tr } = useLanguage();
   return (
     <div className="min-h-screen bg-workshop-bg text-white selection:bg-workshop-accent/30 relative overflow-x-hidden">
       
@@ -61,16 +63,16 @@ export default function Home() {
         {/* Hero Content */}
         <div className="z-10 text-center pointer-events-none">
           <p className="text-workshop-accent font-mono text-[12px] sm:text-xl mb-4 tracking-[0.3em] uppercase">
-            {"// SESSION_OWNER: "}{personalInfo.name.toUpperCase()}
+            {tr("// SESSION_OWNER: ", "// SESSION_DE : ")}{personalInfo.name.toUpperCase()}
           </p>
           
-          <h1 className="text-2xl sm:text-4xl md:text-7xl font-bold tracking-tighter max-w-5xl mx-auto leading-[0.9]">
-            BRIDGING THE GAP BETWEEN <br />
-            <span className="text-workshop-accent font-orbit">PIXELS</span> AND <span className="text-workshop-highlight font-orbit">PREDICTIONS</span>
+          <h1 className={`text-2xl sm:text-4xl md:text-7xl font-bold tracking-tighter max-w-5xl mx-auto ${tr("leading-[0.9]", "leading-[1.12]")}`}>
+            {tr("BRIDGING THE GAP BETWEEN", "COMBLER L’ÉCART ENTRE")} <br />
+            <span className="text-workshop-accent font-orbit">PIXELS</span> {tr("AND", "ET")} <span className="text-workshop-highlight font-orbit">{tr("PREDICTIONS", "PRÉDICTIONS")}</span>
           </h1>
           
           <p className="mt-6 text-workshop-slate font-mono text-[12px] sm:text-xl tracking-widest uppercase">
-            {personalInfo.role} 
+            {tr(personalInfo, personalInfoFr).role}
           </p>
         </div>
       </section>
@@ -80,7 +82,7 @@ export default function Home() {
         <section className="py-24 px-6 border-b border-workshop-slate/20">
           <div className="max-w-7xl mx-auto">
             <h2 className="text-workshop-slate font-mono text-xl mb-12 flex items-center gap-4">
-              <span className="text-workshop-accent">01 //</span> BIO_NARRATIVE
+              <span className="text-workshop-accent">01 //</span> {tr("BIO_NARRATIVE", "RÉCIT_BIO")}
             </h2>
             <BioSection />
           </div>
@@ -90,7 +92,7 @@ export default function Home() {
         <section id="career" className="py-24 px-6 border-b border-workshop-slate/20 bg-workshop-slate/5 scroll-mt-20">
           <div className="max-w-7xl mx-auto">
             <h2 className="text-workshop-slate font-mono text-xl mb-12 flex items-center gap-4">
-              <span className="text-workshop-accent">02 //</span> CAREER_TRACE
+              <span className="text-workshop-accent">02 //</span> {tr("CAREER_TRACE", "PARCOURS")}
             </h2>
             <CareerTrace />
           </div>
@@ -101,7 +103,7 @@ export default function Home() {
       <section id="skills" className="min-h-screen py-32 px-6 border-b border-workshop-slate/20 scroll-mt-20">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-workshop-slate font-mono text-xl mb-12 flex items-center gap-4">
-            <span className="text-workshop-accent">03 //</span> INTEGRATED_SKILLS
+            <span className="text-workshop-accent">03 //</span> {tr("INTEGRATED_SKILLS", "COMPÉTENCES_INTÉGRÉES")}
           </h2>
           <SkillsOrbit />
         </div>
@@ -111,7 +113,7 @@ export default function Home() {
       <section id="projects" className="min-h-screen py-32 px-6 border-b border-workshop-slate/20 scroll-mt-20">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-workshop-slate font-mono text-xl mb-12 flex items-center gap-4">
-            <span className="text-workshop-accent">04 //</span> PROJECT_SHOWROOM
+            <span className="text-workshop-accent">04 //</span> {tr("PROJECT_SHOWROOM", "GALERIE_DE_PROJETS")}
           </h2>
           <ProjectShowroom />
         </div>
@@ -121,7 +123,7 @@ export default function Home() {
       <section id="contact" className="py-24 px-6 border-b border-workshop-slate/20 scroll-mt-20">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-workshop-slate font-mono text-xl mb-12 flex items-center gap-4">
-            <span className="text-workshop-accent">05 //</span> CONTACT_STATION
+            <span className="text-workshop-accent">05 //</span> {tr("CONTACT_STATION", "POSTE_DE_CONTACT")}
           </h2>
           <ContactSection />
         </div>

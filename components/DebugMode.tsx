@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { Terminal, ShieldAlert } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 /**
  * DebugMode: A hidden toggle that reveals the "under the hood"
  * architecture of the Digital Workshop.
  */
 export default function DebugMode() {
+  const { tr } = useLanguage();
   const [isDebug, setIsDebug] = useState(false);
   const [debugLines, setDebugLines] = useState<string[]>([]);
 
@@ -45,7 +47,7 @@ export default function DebugMode() {
         className="fixed bottom-4 left-4 z-[100] p-2 opacity-10 hover:opacity-100 transition-opacity text-workshop-slate hover:text-workshop-accent flex items-center gap-2 font-mono text-[10px]"
       >
         <Terminal size={14} />
-        {isDebug ? "EXIT_DEBUG_INIT" : "RUN_SYS_CHECK"}
+        {isDebug ? tr("EXIT_DEBUG_INIT", "QUITTER_LE_DIAGNOSTIC") : tr("RUN_SYS_CHECK", "LANCER_LE_DIAGNOSTIC")}
       </button>
 
       {/* Debug Overlay: Only visible when active */}
@@ -67,12 +69,12 @@ export default function DebugMode() {
           <div className="absolute top-24 left-6 bg-black/80 border border-workshop-accent p-4 font-mono text-[10px] text-workshop-accent shadow-[0_0_15px_rgba(99,102,241,0.2)]">
             <div className="flex items-center gap-2 mb-2 border-b border-workshop-accent/30 pb-1">
               <ShieldAlert size={12} />
-              <span>RAW_ARCHITECTURE_VIEW</span>
+              <span>{tr("RAW_ARCHITECTURE_VIEW", "VUE_ARCHITECTURE_BRUTE")}</span>
             </div>
-            <p>V_DOM: ACTIVE</p>
-            <p>RENDER_ENGINE: NEXT_JS_16</p>
-            <p>UI_LAYER: TAILWIND_V4</p>
-            <p className="mt-2 animate-pulse text-red-400">&gt; SYSTEM_VULNERABLE_TO_INSPECTION</p>
+            <p>{tr("V_DOM: ACTIVE", "V_DOM : ACTIF")}</p>
+            <p>{tr("RENDER_ENGINE: NEXT_JS_16", "MOTEUR_DE_RENDU : NEXT_JS_16")}</p>
+            <p>{tr("UI_LAYER: TAILWIND_V4", "COUCHE_UI : TAILWIND_V4")}</p>
+            <p className="mt-2 animate-pulse text-red-400">{tr("> SYSTEM_VULNERABLE_TO_INSPECTION", "> SYSTÈME_OUVERT_À_L’INSPECTION")}</p>
           </div>
         </div>
       )}

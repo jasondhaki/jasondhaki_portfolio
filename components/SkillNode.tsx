@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 import { Cpu, Code, Languages } from "lucide-react";
 import { SkillNode as SkillNodeType } from "@/data/skills";
 
@@ -22,6 +23,7 @@ const categoryIcons = {
  * Handles hover states and signals interconnectivity.
  */
 export default function SkillNode({ skill, isHighlighted, isDimmed, onHover }: Props) {
+  const { tr } = useLanguage();
   return (
     <motion.div
       onMouseEnter={() => onHover(skill.id)}
@@ -47,7 +49,7 @@ export default function SkillNode({ skill, isHighlighted, isDimmed, onHover }: P
       </div>
 
       <div className="flex flex-col">
-        <span className="uppercase tracking-widest">{skill.label}</span>
+        <span className="uppercase tracking-widest">{tr(skill.label, skill.fr ?? skill.label)}</span>
       </div>
       
       {/* Decorative "Circuit Trace" Glow */}

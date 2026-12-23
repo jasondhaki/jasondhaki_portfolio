@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Project } from "@/data/projects";
 import { personalInfo } from "@/data/personal";
+import { useLanguage } from "@/context/LanguageContext";
 import { ExternalLink, Code, Box, Smartphone, Globe, Terminal, RotateCw } from "lucide-react";
 
 interface Props {
@@ -18,6 +19,8 @@ interface Props {
  */
 export default function ProjectCard({ project, index }: Props) {
   const [isFlipped, setIsFlipped] = useState(false);
+  const { tr } = useLanguage();
+  const { title, description, techStack } = tr(project, { ...project, ...project.fr });
   const isApp = project.category === 'app';
   const isRobotics = project.category === 'robotics';
   // Only projects with a real external deployment get a "visit site" link.
@@ -74,7 +77,7 @@ export default function ProjectCard({ project, index }: Props) {
             {project.image ? (
               <Image
                 src={project.image}
-                alt={project.title}
+                alt={title}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -84,21 +87,21 @@ export default function ProjectCard({ project, index }: Props) {
               // No screenshot asset yet for this project — an honest placeholder
               // beats a broken image request to a file that doesn't exist.
               <div className="absolute inset-0 flex items-center justify-center text-workshop-slate/30 font-mono text-xs uppercase tracking-widest z-0">
-                {isRobotics ? "[ Schematic_Active ]" : "[ Visual_Feed_Pending ]"}
+                {isRobotics ? tr("[ Schematic_Active ]", "[ Schéma_Actif ]") : tr("[ Visual_Feed_Pending ]", "[ Image_En_Attente ]")}
               </div>
             )}
           </div>
 
           {/* Back face: short description + tech stack line */}
           <div
-            className="absolute inset-0 w-full h-full overflow-y-auto bg-workshop-bg p-6 flex flex-col justify-center"
+            className="absolute inset-0 w-full h-full overflow-y-auto bg-workshop-bg p-4 sm:p-6 flex flex-col justify-center-safe"
             style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
-            <p className="text-workshop-slate text-sm leading-relaxed font-mono">
-              {project.description}
+            <p className="text-workshop-slate text-[11px] sm:text-sm leading-relaxed font-mono">
+              {description}
             </p>
-            <p className="mt-4 text-[10px] font-mono text-workshop-accent uppercase tracking-widest">
-              Stack: {project.techStack.join(', ')}
+            <p className="mt-2 sm:mt-4 text-[10px] font-mono text-workshop-accent uppercase tracking-widest">
+              {tr("Stack:", "Technos :")} {techStack.join(', ')}
             </p>
           </div>
         </motion.div>
@@ -107,12 +110,12 @@ export default function ProjectCard({ project, index }: Props) {
       {/* Content Area */}
       <div className="p-6">
         <h3 className="text-xl font-bold tracking-tight mb-4 group-hover:text-workshop-accent transition-colors uppercase">
-          {project.title}
+          {title}
         </h3>
 
         {/* Tech Stack Badges */}
         <div className="flex flex-wrap gap-2 mb-6">
-          {project.techStack.map((tech) => (
+          {techStack.map((tech) => (
             <span
               key={tech}
               className="px-2 py-1 text-[10px] font-mono bg-workshop-slate/20 text-workshop-accent border border-workshop-accent/20 rounded"
@@ -134,7 +137,7 @@ export default function ProjectCard({ project, index }: Props) {
               size={14}
               className={`transition-transform duration-500 ${isFlipped ? 'rotate-180' : ''}`}
             />
-            VIEW_DETAILS
+            {tr("VIEW_DETAILS", "VOIR_DÉTAILS")}
           </button>
           {hasLiveSite && (
             <a
@@ -143,7 +146,7 @@ export default function ProjectCard({ project, index }: Props) {
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-xs font-mono text-workshop-highlight hover:brightness-125 transition-all"
             >
-              <ExternalLink size={14} /> VISIT_SITE
+              <ExternalLink size={14} /> {tr("VISIT_SITE", "VOIR_LE_SITE")}
             </a>
           )}
           <a
@@ -152,7 +155,7 @@ export default function ProjectCard({ project, index }: Props) {
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-xs font-mono text-workshop-slate hover:text-white transition-all"
           >
-            <Code size={14} /> SOURCE
+            <Code size={14} /> {tr("SOURCE", "CODE_SOURCE")}
           </a>
         </div>
       </div>

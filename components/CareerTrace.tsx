@@ -1,6 +1,7 @@
 "use client";
 
-import { personalInfo } from "@/data/personal";
+import { personalInfo, personalInfoFr } from "@/data/personal";
+import { useLanguage } from "@/context/LanguageContext";
 import { motion } from "framer-motion";
 import { GraduationCap, Briefcase, Zap, Award } from "lucide-react";
 
@@ -9,6 +10,8 @@ import { GraduationCap, Briefcase, Zap, Award } from "lucide-react";
  * Designed to look like a system log or a hardware history trace.
  */
 export default function CareerTrace() {
+  const { tr } = useLanguage();
+  const info = tr(personalInfo, personalInfoFr);
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
       {/* Education Column */}
@@ -16,11 +19,11 @@ export default function CareerTrace() {
         <div className="flex items-center gap-3 border-b border-workshop-slate/20 pb-4">
           <GraduationCap className="text-workshop-accent" size={20} />
           <h3 className="font-mono text-sm tracking-widest uppercase">
-            {"// ACADEMIC_HISTORY"}
+            {tr("// ACADEMIC_HISTORY", "// FORMATION")}
           </h3>
         </div>
 
-        {personalInfo.education.map((edu, idx) => (
+        {info.education.map((edu, idx) => (
           <motion.div
             key={idx}
             initial={{ opacity: 0, x: -10 }}
@@ -48,11 +51,11 @@ export default function CareerTrace() {
         <div className="flex items-center gap-3 border-b border-workshop-slate/20 pb-4">
           <Briefcase className="text-workshop-highlight" size={20} />
           <h3 className="font-mono text-sm tracking-widest uppercase">
-            {"// PROFESSIONAL_DEPLOYMENTS"}
+            {tr("// PROFESSIONAL_DEPLOYMENTS", "// EXPÉRIENCE_PROFESSIONNELLE")}
           </h3>
         </div>
 
-        {personalInfo.experience.map((exp, idx) => (
+        {info.experience.map((exp, idx) => (
           <motion.div
             key={idx}
             initial={{ opacity: 0, x: 10 }}
@@ -76,7 +79,7 @@ export default function CareerTrace() {
         <div className="flex items-center gap-3 border-b border-workshop-slate/20 pb-4">
           <Award className="text-workshop-accent" size={20} />
           <h3 className="font-mono text-sm tracking-widest uppercase">
-            {"// CREDENTIALS_&_ACHIEVEMENTS"}
+            {tr("// CREDENTIALS_&_ACHIEVEMENTS", "// CERTIFICATIONS_ET_DISTINCTIONS")}
           </h3>
         </div>
 
@@ -86,7 +89,7 @@ export default function CareerTrace() {
           viewport={{ once: true }}
           className="flex flex-wrap gap-3"
         >
-          {personalInfo.certifications.map((cert, idx) => (
+          {info.certifications.map((cert, idx) => (
             <div
               key={idx}
               className="px-4 py-3 rounded-lg border border-workshop-slate/20 bg-workshop-slate/5 font-mono"

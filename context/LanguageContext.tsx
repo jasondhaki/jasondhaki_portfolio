@@ -1,47 +1,75 @@
 "use client";
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from 'react';
 
-type Language = 'en' | 'fr';
+export type Language = 'en' | 'fr';
 
 interface LanguageContextType {
   language: Language;
   toggleLanguage: () => void;
-  t: (key: TranslationKey) => string;
+  /** Picks the text for the current language: tr("Hello", "Bonjour"). */
+  tr: <T>(en: T, fr: T) => T;
 }
 
-const translations = {
-  en: {
-    hero_status: "System Initialization...",
-    hero_hook: "BRIDGING THE GAP BETWEEN PIXELS AND PREDICTIONS",
-    skills_title: "01 // INTEGRATED_SKILLS",
-    projects_title: "02 // PROJECT_SHOWROOM",
-    process_title: "03 // BUILD_PROCESS_LOG",
-  },
-  fr: {
-    hero_status: "Initialisation du Système...",
-    hero_hook: "COMBLER L'ÉCART ENTRE LES PIXELS ET LES PRÉDICTIONS",
-    skills_title: "01 // COMPÉTENCES_INTÉGRÉES",
-    projects_title: "02 // GALERIE_DE_PROJETS",
-    process_title: "03 // JOURNAL_DE_CONSTRUCTION",
-  }
-} as const;
+const KEY = 'language';
+const titles = {
+  en: 'Jason Dhaki | AI & Full-Stack Developer',
+  fr: 'Jason Dhaki | Développeur IA et full-stack',
+};
 
-type TranslationKey = keyof typeof translations["en"];
+// The choice lives in localStorage so it survives a reload. `current` keeps the
+// switch working for the visit when the browser blocks storage.
+let current: Language | null = null;
+const listeners = new Set<() => void>();
+
+function read(): Language {
+  if (!current) {
+    try {
+      current = localStorage.getItem(KEY) === 'fr' ? 'fr' : 'en';
+    } catch {
+      current = 'en';
+    }
+  }
+  return current;
+}
+
+function write(language: Language) {
+  current = language;
+  try {
+    localStorage.setItem(KEY, language);
+  } catch {}
+  listeners.forEach((notify) => notify());
+}
+
+function subscribe(notify: () => void) {
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+  };
+}
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>('en');
+  const language = useSyncExternalStore<Language>(subscribe, read, () => 'en');
 
-  const toggleLanguage = () => setLanguage(prev => prev === 'en' ? 'fr' : 'en');
-  
-  const t = (key: TranslationKey) => {
-    return translations[language][key] || key;
-  };
+  useEffect(() => {
+    document.documentElement.lang = language;
+    // Next.js can write its own English title after this runs, so keep ours in place.
+    const setTitle = () => {
+      if (document.title !== titles[language]) document.title = titles[language];
+    };
+    setTitle();
+    const observer = new MutationObserver(setTitle);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [language]);
+
+  const toggleLanguage = () => write(language === 'en' ? 'fr' : 'en');
+  const tr = useCallback(<T,>(en: T, fr: T) => (language === 'fr' ? fr : en), [language]);
 
   return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
+    <LanguageContext.Provider value={{ language, toggleLanguage, tr }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -9,15 +9,15 @@ import { scrollToSection } from "@/lib/scroll";
  * Recalibrated to 6 sectors (00-05) after removing the Process Log.
  */
 export default function Navigation() {
-  const { language } = useLanguage();
+  const { tr } = useLanguage();
 
   const navItems = [
-    { id: "hero",     label: language === "en" ? "INIT" : "INIT" },
-    { id: "bio",      label: language === "en" ? "NARRATIVE" : "RÉCIT" },
-    { id: "career",   label: language === "en" ? "HISTORY" : "HISTOIRE" },
-    { id: "skills",   label: language === "en" ? "SYS_MAP" : "CARTE_SYS" },
-    { id: "projects", label: language === "en" ? "SHOWROOM" : "GALERIE" },
-    { id: "contact",  label: language === "en" ? "COMMS" : "COMMS" },
+    { id: "hero",     label: tr("INIT", "INIT") },
+    { id: "bio",      label: tr("NARRATIVE", "RÉCIT") },
+    { id: "career",   label: tr("HISTORY", "PARCOURS") },
+    { id: "skills",   label: tr("SYS_MAP", "CARTE_SYS") },
+    { id: "projects", label: tr("SHOWROOM", "GALERIE") },
+    { id: "contact",  label: tr("COMMS", "CONTACT") },
   ];
 
   return (

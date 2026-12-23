@@ -8,6 +8,7 @@ export interface Project {
   title: string;
   category: 'robotics' | 'app' | 'web' | 'tool';
   description: string;
+  fr: { title: string; description: string; techStack?: string[] };
   image?: string;        // Omit to show the "no screenshot yet" placeholder instead
   resultUrl?: string;    // Live deployment link. Omit if there's no live site (hides VISIT_SITE)
   repoUrl?: string;      // Omit to fall back to the GitHub profile link
@@ -21,10 +22,49 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'shelfsense',
+    title: 'ShelfSense',
+    category: 'web',
+    description: 'Cuts grocery food waste by pricing and reordering fresh stock by its real condition, not its printed date. Threw away 64% less across 40 simulated weeks. Built with a teammate.',
+    fr: {
+      title: "ShelfSense",
+      description: "Réduit le gaspillage en épicerie : prix et commandes suivent l’état réel des produits frais, pas la date imprimée. 64 % de pertes en moins sur 40 semaines simulées. Réalisé en binôme."
+    },
+    image: '/shelfsense.jpg',
+    resultUrl: 'https://shelfsense-tau.vercel.app',
+    repoUrl: 'https://github.com/jasondhaki/shelfsense',
+    processLog: [
+      { stage: 'Agents', note: 'Five agents (vision, knowledge, demand, pricing and procurement) share one message bus, and each logs why it acted.' },
+      { stage: 'Control', note: 'The language model never sets a price or an order; plain arithmetic does.' }
+    ],
+    techStack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Gemini API']
+  },
+  {
+    id: 'opsagent',
+    title: 'OpsAgent',
+    category: 'web',
+    description: 'A support agent for small shops that reads email in English, Bangla and Banglish and drafts replies. Plain code, not the model, decides when a person must approve.',
+    fr: {
+      title: "OpsAgent",
+      description: "Un agent de support pour petites boutiques : il lit les e-mails en anglais, bengali et banglish et rédige les réponses. C’est du code classique, pas le modèle, qui décide quand une personne doit valider."
+    },
+    image: '/opsagent.png',
+    repoUrl: 'https://github.com/jasondhaki/OpsAgent',
+    processLog: [
+      { stage: 'Safety', note: 'The approval gate is a pure, unit-tested function. The model can make it more cautious, never less.' },
+      { stage: 'Evaluation', note: 'On 60 labelled messages, it escalated all 34 that needed a human.' }
+    ],
+    techStack: ['Next.js', 'TypeScript', 'Supabase', 'Gemini API', 'Telegram']
+  },
+  {
     id: 'portfolio-web',
     title: 'Portfolio Architecture',
     category: 'web',
     description: 'A performance-tuned personal portfolio with a live WebGL hero, scroll-triggered reveals, and a hardened, SEO-ready Next.js foundation.',
+    fr: {
+      title: "Architecture du portfolio",
+      description: "Un portfolio personnel rapide, avec une scène WebGL animée, des apparitions au défilement et une base Next.js sécurisée et optimisée pour le référencement."
+    },
     image: '/portfolio_architecture.png',
     resultUrl: 'https://jasondhaki-dev.vercel.app',
     repoUrl: 'https://github.com/jasondhaki/jasondhaki_portfolio',
@@ -40,6 +80,10 @@ export const projects: Project[] = [
     title: "Jhunu's Craft",
     category: 'web',
     description: 'A B2B/B2C storefront for handcrafted Bangladeshi jute goods, with Stripe checkout and a Prisma-backed catalog built for wholesale export.',
+    fr: {
+      title: "Jhunu’s Craft",
+      description: "Une boutique B2B/B2C d’articles en jute faits main au Bangladesh, avec paiement Stripe et un catalogue Prisma conçu pour l’export en gros."
+    },
     image: '/jhunus_craft.png',
     resultUrl: 'https://jhunus-craft.vercel.app/',
     repoUrl: 'https://github.com/jasondhaki/jhunus-crafts',
@@ -60,6 +104,10 @@ export const projects: Project[] = [
     title: 'Hope Crafts',
     category: 'web',
     description: 'A heritage-driven jute goods storefront empowering 500+ artisans, with a headless Sanity CMS and multi-gateway checkout for global and local buyers.',
+    fr: {
+      title: "Hope Crafts",
+      description: "Une boutique d’articles en jute qui met en valeur le savoir-faire de plus de 500 artisans, avec un CMS Sanity et plusieurs moyens de paiement, au Bangladesh et à l’étranger."
+    },
     image: '/hopes_craft.png',
     resultUrl: 'https://hopes-craft-cvmz.vercel.app/',
     repoUrl: 'https://github.com/jasondhaki/hopes-craft',
@@ -74,6 +122,10 @@ export const projects: Project[] = [
     title: 'TrustLens AI',
     category: 'web',
     description: 'A bilingual misinformation-detection tool that scores any claim 0-100 across six explainable pillars, accessible via web, Telegram, and a Chrome extension.',
+    fr: {
+      title: "TrustLens AI",
+      description: "Un outil bilingue de détection de la désinformation qui note toute affirmation de 0 à 100 selon six critères expliqués, sur le web, dans Telegram et en extension Chrome."
+    },
     image: '/trustlensAI.png',
     resultUrl: 'https://trust-lens-ai-beta.vercel.app',
     repoUrl: 'https://github.com/mahdiebene/TrustLensAI',
@@ -88,6 +140,10 @@ export const projects: Project[] = [
     title: 'Gym Levelling',
     category: 'app',
     description: 'A gamified fitness-tracking MVP built with Expo and React Native, turning workout consistency into RPG-style character progression.',
+    fr: {
+      title: "Gym Levelling",
+      description: "Un prototype de suivi sportif ludique, créé avec Expo et React Native, qui transforme la régularité des séances en progression d’un personnage de jeu de rôle."
+    },
     image: '/gym_levelling.png',
     // No live demo yet — TODO: add one once a build/video exists.
     repoUrl: 'https://github.com/jasondhaki/gym-rpg-mvp',
@@ -102,6 +158,11 @@ export const projects: Project[] = [
     title: 'Autonomous Line Following Robot',
     category: 'robotics',
     description: 'An autonomous line-following and obstacle-avoidance vehicle with a 4-DOF robotic arm for object pickup.',
+    fr: {
+      title: "Robot suiveur de ligne autonome",
+      description: "Un véhicule autonome qui suit une ligne, évite les obstacles et ramasse des objets avec un bras robotisé à 4 axes.",
+      techStack: ["Arduino MEGA", "Pilote moteur L298N", "Capteurs QTR-8A", "Bras robotisé à 4 axes"]
+    },
     image: '/robotics_project.png',
     // No live demo yet — TODO: add one once a video is recorded.
     processLog: [
@@ -115,6 +176,10 @@ export const projects: Project[] = [
     title: 'AI5K Profile Intelligence',
     category: 'web',
     description: 'An AI freelancer-profile analyzer that scores CV/GitHub/Upwork readiness across 8 evidence tiers and rewrites your title/overview — every claim traces back to a real source.',
+    fr: {
+      title: "AI5K Profile Intelligence",
+      description: "Un analyseur de profils freelance par IA : il évalue le CV, le GitHub et le profil Upwork selon 8 niveaux de preuve, puis réécrit le titre et la présentation. Chaque affirmation renvoie à une source réelle."
+    },
     image: '/ai5k_profile_intelligence.png',
     resultUrl: 'https://jasondhaki.github.io/UpworkGitHUBresumeAI/',
     repoUrl: 'https://github.com/jasondhaki/UpworkGitHUBresumeAI',
@@ -130,6 +195,10 @@ export const projects: Project[] = [
     title: 'Desktop Automation Suite',
     category: 'tool',
     description: 'A set of Python utilities that prep my laptop for deep work, organize Downloads by file type, and flatten nested archive folders.',
+    fr: {
+      title: "Suite d’automatisation du bureau",
+      description: "Des scripts Python qui préparent mon ordinateur au travail en profondeur, trient les téléchargements par type et aplatissent les archives imbriquées."
+    },
     image: '/automation_suite.png',
     repoUrl: 'https://github.com/jasondhaki/Automation_Scripts',
     processLog: [

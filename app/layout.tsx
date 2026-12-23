@@ -4,7 +4,6 @@ import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import DebugMode from "@/components/DebugMode";
 import { LanguageProvider } from "@/context/LanguageContext"; 
-import LanguageToggle from "@/components/LanguageToggle"; 
 import Navigation from "@/components/Navigation"; 
 import { personalInfo } from "@/data/personal"; 
 
@@ -118,7 +117,6 @@ export default function RootLayout({
           {/* Global UI Layers */}
           <CustomCursor />
           <DebugMode />
-          <LanguageToggle />
           <Navigation />
 
           {/* Core Content: Free to scroll on touch devices */}

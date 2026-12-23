@@ -1,16 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 
 /**
  * ScrollIndicator: A minimalist vertical scanner line.
  * Acts as a visual prompt to begin the system sequence.
  */
 export default function ScrollIndicator() {
+  const { tr } = useLanguage();
   return (
-    <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10 pointer-events-none">
+    <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10 whitespace-nowrap pointer-events-none">
       <span className="text-[10px] font-mono text-workshop-slate/60 uppercase tracking-[0.2em]">
-        Scroll to Explore
+        {tr("Scroll to Explore", "Défiler pour explorer")}
       </span>
       <div className="w-[1px] h-12 bg-workshop-slate/20 relative overflow-hidden">
         <motion.div
