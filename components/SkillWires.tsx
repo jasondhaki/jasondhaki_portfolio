@@ -49,7 +49,10 @@ export default function SkillWires({ t }: { t: Content["skills"] }) {
       <button
         type="button"
         aria-pressed={isPicked}
-        onClick={() => setPicked(isPicked ? null : { side, id })}
+        onClick={() => {
+          setHovered(null); // so a keyboard pick wins over a parked mouse
+          setPicked(isPicked ? null : { side, id });
+        }}
         // Touch fires a synthetic hover that would stick after the tap.
         onPointerEnter={(e) => e.pointerType === "mouse" && setHovered({ side, id })}
         onPointerLeave={() => setHovered(null)}
