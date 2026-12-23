@@ -87,8 +87,8 @@ function Arm({ still }: { still: boolean }) {
   );
 
   const sim = useRef({
-    pos: new THREE.Vector3(-1.2, 1.9, 1.1),
-    goal: new THREE.Vector3(-1.2, 1.9, 1.1),
+    pos: new THREE.Vector3(1.5, 1.7, 1.1),
+    goal: new THREE.Vector3(1.5, 1.7, 1.1),
     cube: SPOTS[1].clone(),
     grip: 0,
     closed: false,
