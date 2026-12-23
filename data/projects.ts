@@ -10,9 +10,9 @@ interface ProjectText {
 
 export interface Project {
   id: string;
-  title: string;
+  title: Record<Lang, string>;
   /** Short name for the skills map. */
-  short: string;
+  short: Record<Lang, string>;
   /** Featured projects get a full-width row with their build notes open. */
   featured?: boolean;
   image?: string;
@@ -24,22 +24,25 @@ export interface Project {
   /** The link opens a static preview rather than the working product. */
   previewOnly?: boolean;
   repoUrl?: string;
-  stack: string[];
+  stack: Record<Lang, string[]>;
   /** Wires on the skills map. */
   skills: SkillId[];
   text: Record<Lang, ProjectText>;
 }
 
+/** Product names read the same in both languages. */
+const same = (stack: string[]): Record<Lang, string[]> => ({ en: stack, fr: stack });
+
 export const projects: Project[] = [
   {
     id: "shelfsense",
-    title: "ShelfSense",
-    short: "ShelfSense",
+    title: { en: "ShelfSense", fr: "ShelfSense" },
+    short: { en: "ShelfSense", fr: "ShelfSense" },
     featured: true,
     image: "/shelfsense.jpg",
     siteUrl: "https://shelfsense-tau.vercel.app",
     repoUrl: "https://github.com/jasondhaki/shelfsense",
-    stack: ["Python", "FastAPI", "React", "TypeScript", "Gemini"],
+    stack: same(["Python", "FastAPI", "React", "TypeScript", "Gemini"]),
     skills: ["ts", "python", "fastapi", "llm", "rag"],
     text: {
       en: {
@@ -66,12 +69,12 @@ export const projects: Project[] = [
   },
   {
     id: "opsagent",
-    title: "OpsAgent",
-    short: "OpsAgent",
+    title: { en: "OpsAgent", fr: "OpsAgent" },
+    short: { en: "OpsAgent", fr: "OpsAgent" },
     featured: true,
     image: "/opsagent.png",
     repoUrl: "https://github.com/jasondhaki/OpsAgent",
-    stack: ["Next.js", "TypeScript", "Supabase", "Gemini", "Telegram"],
+    stack: same(["Next.js", "TypeScript", "Supabase", "Gemini", "Telegram"]),
     skills: ["ts", "next", "postgres", "llm", "rag"],
     text: {
       en: {
@@ -96,8 +99,8 @@ export const projects: Project[] = [
   },
   {
     id: "fuel-ops",
-    title: "Fuel Ops",
-    short: "Fuel Ops",
+    title: { en: "Fuel Ops", fr: "Fuel Ops" },
+    short: { en: "Fuel Ops", fr: "Fuel Ops" },
     featured: true,
     figure: {
       caption: {
@@ -110,7 +113,7 @@ export const projects: Project[] = [
       ],
     },
     repoUrl: "https://github.com/jasondhaki/Fuel_Ops",
-    stack: ["Python", "FastAPI", "Next.js", "PostgreSQL", "Docker", "Grafana"],
+    stack: same(["Python", "FastAPI", "Next.js", "PostgreSQL", "Docker", "Grafana"]),
     skills: ["ts", "next", "postgres", "python", "fastapi", "docker"],
     text: {
       en: {
@@ -135,12 +138,12 @@ export const projects: Project[] = [
   },
   {
     id: "trustlens-ai",
-    title: "TrustLens AI",
-    short: "TrustLens",
+    title: { en: "TrustLens AI", fr: "TrustLens AI" },
+    short: { en: "TrustLens", fr: "TrustLens" },
     image: "/trustlensAI.png",
     siteUrl: "https://trust-lens-ai-beta.vercel.app",
     repoUrl: "https://github.com/mahdiebene/TrustLensAI",
-    stack: ["Next.js", "Python", "FastAPI", "Redis", "Neo4j"],
+    stack: same(["Next.js", "Python", "FastAPI", "Redis", "Neo4j"]),
     skills: ["next", "python", "fastapi", "llm", "redis"],
     text: {
       en: {
@@ -165,11 +168,14 @@ export const projects: Project[] = [
   },
   {
     id: "arm-controller",
-    title: "Line-following robot with a 4-axis arm",
-    short: "Robot arm",
+    title: { en: "Line-following robot with a 4-axis arm", fr: "Robot suiveur de ligne avec bras à 4 axes" },
+    short: { en: "Robot arm", fr: "Bras robot" },
     image: "/robotics_project.png",
     photo: true,
-    stack: ["Arduino MEGA", "C++", "L298N motor driver", "QTR-8A sensors"],
+    stack: {
+      en: ["Arduino MEGA", "C++", "L298N motor driver", "QTR-8A sensors"],
+      fr: ["Arduino MEGA", "C++", "pilote moteur L298N", "capteurs QTR-8A"],
+    },
     skills: ["cpp", "arduino"],
     text: {
       en: {
@@ -192,12 +198,12 @@ export const projects: Project[] = [
   },
   {
     id: "jhunus-craft",
-    title: "Jhunu’s Craft",
-    short: "Jhunu’s Craft",
+    title: { en: "Jhunu’s Craft", fr: "Jhunu’s Craft" },
+    short: { en: "Jhunu’s Craft", fr: "Jhunu’s Craft" },
     image: "/jhunus_craft.png",
     siteUrl: "https://jhunus-craft.vercel.app/",
     repoUrl: "https://github.com/jasondhaki/jhunus-crafts",
-    stack: ["Next.js", "TypeScript", "Prisma", "Stripe", "NextAuth"],
+    stack: same(["Next.js", "TypeScript", "Prisma", "Stripe", "NextAuth"]),
     skills: ["ts", "next", "stripe", "postgres"],
     text: {
       en: {
@@ -220,12 +226,12 @@ export const projects: Project[] = [
   },
   {
     id: "hope-crafts",
-    title: "Hope Crafts",
-    short: "Hope Crafts",
+    title: { en: "Hope Crafts", fr: "Hope Crafts" },
+    short: { en: "Hope Crafts", fr: "Hope Crafts" },
     image: "/hopes_craft.png",
     siteUrl: "https://hopes-craft-cvmz.vercel.app/",
     repoUrl: "https://github.com/jasondhaki/hopes-craft",
-    stack: ["Next.js", "TypeScript", "Sanity", "Clerk", "Stripe", "SSLCommerz"],
+    stack: same(["Next.js", "TypeScript", "Sanity", "Clerk", "Stripe", "SSLCommerz"]),
     skills: ["ts", "next", "stripe"],
     text: {
       en: {
@@ -248,13 +254,13 @@ export const projects: Project[] = [
   },
   {
     id: "ai5k-profile-intelligence",
-    title: "AI5K Profile Intelligence",
-    short: "AI5K",
+    title: { en: "AI5K Profile Intelligence", fr: "AI5K Profile Intelligence" },
+    short: { en: "AI5K", fr: "AI5K" },
     image: "/ai5k_profile_intelligence.png",
     siteUrl: "https://jasondhaki.github.io/UpworkGitHUBresumeAI/",
     previewOnly: true,
     repoUrl: "https://github.com/jasondhaki/UpworkGitHUBresumeAI",
-    stack: ["Python", "FastAPI", "Gemini", "Docling"],
+    stack: same(["Python", "FastAPI", "Gemini", "Docling"]),
     skills: ["python", "fastapi", "llm"],
     text: {
       en: {
@@ -279,11 +285,11 @@ export const projects: Project[] = [
   },
   {
     id: "gym-leveller",
-    title: "Gym Levelling",
-    short: "Gym Levelling",
+    title: { en: "Gym Levelling", fr: "Gym Levelling" },
+    short: { en: "Gym Levelling", fr: "Gym Levelling" },
     image: "/gym_levelling.png",
     repoUrl: "https://github.com/jasondhaki/gym-rpg-mvp",
-    stack: ["React Native", "Expo", "TypeScript"],
+    stack: same(["React Native", "Expo", "TypeScript"]),
     skills: ["ts", "native"],
     text: {
       en: {
@@ -302,11 +308,11 @@ export const projects: Project[] = [
   },
   {
     id: "automation-scripts",
-    title: "Desktop Automation Suite",
-    short: "Automation",
+    title: { en: "Desktop Automation Suite", fr: "Automatisation du bureau" },
+    short: { en: "Automation", fr: "Automatisation" },
     image: "/automation_suite.png",
     repoUrl: "https://github.com/jasondhaki/Automation_Scripts",
-    stack: ["Python"],
+    stack: same(["Python"]),
     skills: ["python"],
     text: {
       en: {
@@ -329,11 +335,11 @@ export const projects: Project[] = [
   },
   {
     id: "portfolio-web",
-    title: "This website",
-    short: "This website",
+    title: { en: "This website", fr: "Ce site" },
+    short: { en: "This website", fr: "Ce site" },
     image: "/portfolio_architecture.png",
     repoUrl: "https://github.com/jasondhaki/jasondhaki_portfolio",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
+    stack: same(["Next.js", "TypeScript", "Tailwind CSS", "Three.js"]),
     skills: ["ts", "next", "three"],
     text: {
       en: {

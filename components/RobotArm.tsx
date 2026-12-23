@@ -216,14 +216,15 @@ function Arm({ still }: { still: boolean }) {
 
 /** Keeps the whole reach of the arm in frame at any canvas shape. */
 function Frame() {
-  const { camera, size } = useThree();
+  const { camera, size, invalidate } = useThree();
+  const distance = Math.max(8.2, (9.6 * size.height) / size.width);
   useEffect(() => {
-    const aspect = size.width / size.height;
-    const distance = Math.max(8.2, 9.6 / aspect);
     camera.position.set(0, 1.5 + distance * 0.24, distance);
     camera.lookAt(0, 1.45, 0);
-  }, [camera, size]);
-  return null;
+    invalidate(); // the still version only draws when asked
+  }, [camera, distance, invalidate]);
+  // Fog starts behind the arm, so it fades the floor and nothing else.
+  return <fog attach="fog" args={["#12142b", distance + 1.5, distance + 9]} />;
 }
 
 export default function RobotArm({ still }: { still: boolean }) {
@@ -246,7 +247,6 @@ export default function RobotArm({ still }: { still: boolean }) {
         style={{ touchAction: "pan-y" }}
       >
         <Frame />
-        <fog attach="fog" args={["#12142b", 9, 17]} />
         <ambientLight intensity={1.1} />
         <directionalLight position={[3, 6, 5]} intensity={2.2} />
         <gridHelper args={[24, 40, "#383e78", "#262b58"]} />

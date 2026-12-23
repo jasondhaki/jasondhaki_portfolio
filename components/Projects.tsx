@@ -10,7 +10,7 @@ interface ItemProps {
   lang: Lang;
 }
 
-function Links({ project, t }: Omit<ItemProps, "lang">) {
+function Links({ project, t, lang }: ItemProps) {
   const links = [
     { href: project.siteUrl, label: project.previewOnly ? t.preview : t.site },
     { href: project.repoUrl, label: t.source },
@@ -29,7 +29,7 @@ function Links({ project, t }: Omit<ItemProps, "lang">) {
           {label}
           <ArrowUpRight size={17} aria-hidden />
           <span className="sr-only">
-            : {project.title} ({t.newTab})
+            : {project.title[lang]} ({t.newTab})
           </span>
         </a>
       ))}
@@ -37,11 +37,11 @@ function Links({ project, t }: Omit<ItemProps, "lang">) {
   );
 }
 
-function Stack({ project, t }: Omit<ItemProps, "lang">) {
+function Stack({ project, t, lang }: ItemProps) {
   return (
     <p className="mt-4 text-muted">
       <span className="sr-only">{t.stack}: </span>
-      {project.stack.join(", ")}
+      {project.stack[lang].join(", ")}
     </p>
   );
 }
@@ -99,14 +99,14 @@ function FeaturedProject({ project, t, lang }: ItemProps) {
         <Figure project={project} lang={lang} />
       </div>
       <div className="lg:col-span-5">
-        <h3 className="text-3xl lg:text-4xl">{project.title}</h3>
+        <h3 className="text-3xl lg:text-4xl">{project.title[lang]}</h3>
         {text.credit && <p className="mt-2 text-periwinkle">{text.credit}</p>}
         <p className="mt-4 text-lg">{text.summary}</p>
         <div className="mt-5 text-muted">
           <Notes notes={text.notes} />
         </div>
-        <Stack project={project} t={t} />
-        <Links project={project} t={t} />
+        <Stack project={project} t={t} lang={lang} />
+        <Links project={project} t={t} lang={lang} />
       </div>
     </li>
   );
@@ -117,21 +117,21 @@ function SmallProject({ project, t, lang }: ItemProps) {
   return (
     <li>
       <Shot project={project} sizes="(min-width: 768px) 560px, 100vw" />
-      <h4 className="mt-6 font-display text-2xl font-semibold leading-tight">{project.title}</h4>
+      <h4 className="mt-6 font-display text-2xl font-semibold leading-tight">{project.title[lang]}</h4>
       {text.credit && <p className="mt-1.5 text-periwinkle">{text.credit}</p>}
       <p className="mt-3">{text.summary}</p>
-      <Stack project={project} t={t} />
+      <Stack project={project} t={t} lang={lang} />
       <details className="mt-3">
         <summary className="flex min-h-11 w-fit cursor-pointer items-center gap-2 font-semibold hover:text-lime">
           <span aria-hidden className="chevron" />
           {t.how}
-          <span className="sr-only">: {project.title}</span>
+          <span className="sr-only">: {project.title[lang]}</span>
         </summary>
         <div className="pb-2 pt-2 text-muted">
           <Notes notes={text.notes} />
         </div>
       </details>
-      <Links project={project} t={t} />
+      <Links project={project} t={t} lang={lang} />
     </li>
   );
 }

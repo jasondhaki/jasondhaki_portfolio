@@ -23,7 +23,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <div className="shell">
             <h2 className="section-title">{t.skills.title}</h2>
             <p className="mt-5 max-w-prose text-lg text-muted">{t.skills.intro}</p>
-            <SkillWires t={t.skills} />
+            <SkillWires t={t.skills} lang={lang} />
           </div>
         </section>
         <About t={t.about} />

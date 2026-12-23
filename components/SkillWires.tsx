@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Content } from "@/data/content";
+import type { Content, Lang } from "@/data/content";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
 
@@ -21,7 +21,7 @@ const wires = projects.flatMap((project, p) =>
 type Pick = { side: "skill" | "project"; id: string } | null;
 
 /** Skills on the left, projects on the right, and a wire wherever one uses the other. */
-export default function SkillWires({ t }: { t: Content["skills"] }) {
+export default function SkillWires({ t, lang }: { t: Content["skills"]; lang: Lang }) {
   const [picked, setPicked] = useState<Pick>(null);
   const [hovered, setHovered] = useState<Pick>(null);
   const active = hovered ?? picked;
@@ -37,7 +37,7 @@ export default function SkillWires({ t }: { t: Content["skills"] }) {
     const name =
       active.side === "skill"
         ? skills.find((s) => s.id === active.id)!.label
-        : projects.find((p) => p.id === active.id)!.short;
+        : projects.find((p) => p.id === active.id)!.short[lang];
     const template = active.side === "project" ? t.project : count === 1 ? t.one : t.many;
     status = template.replace("{name}", name).replace("{count}", String(count));
   }
@@ -95,7 +95,7 @@ export default function SkillWires({ t }: { t: Content["skills"] }) {
         </svg>
         <ul aria-label={t.projectsLabel} className="flex flex-col">
           {projects.map((p) => (
-            <li key={p.id} className="flex-1">{terminal("project", p.id, p.short)}</li>
+            <li key={p.id} className="flex-1">{terminal("project", p.id, p.short[lang])}</li>
           ))}
         </ul>
       </div>
