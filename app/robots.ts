@@ -1,9 +1,11 @@
-import type { MetadataRoute } from "next";
-import { siteUrl } from "@/data/personal";
+import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: `${siteUrl}/sitemap.xml`,
-  };
+    rules: {
+      userAgent: '*',
+      allow: '/',
+    },
+    sitemap: 'https://jasondhaki-dev.vercel.app/sitemap.xml',
+  }
 }

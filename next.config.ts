@@ -10,12 +10,9 @@ import { withBotId } from "botid/next/config";
  * injection vectors (object-src, base-uri, form-action, frame-ancestors).
  * next/font self-hosts Google Fonts at build time, so no font CDN needs allowing.
  */
-// React's dev build needs eval() for error stacks. Production doesn't use it.
-const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
-
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline'${devEval};
+  script-src 'self' 'unsafe-inline';
   style-src 'self' 'unsafe-inline';
   img-src 'self' data: blob:;
   font-src 'self';
@@ -37,10 +34,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  /* Move it out of 'experimental' and into the root here: */
   allowedDevOrigins: ['192.168.0.103'],
   poweredByHeader: false,
-  // Each language has its own root layout, so the 404 page needs its own document.
-  experimental: { globalNotFound: true },
   async headers() {
     return [
       {

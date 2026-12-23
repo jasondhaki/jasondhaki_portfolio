@@ -1,12 +1,12 @@
-import type { MetadataRoute } from "next";
-import { siteUrl } from "@/data/personal";
+import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = { en: siteUrl, fr: `${siteUrl}/fr` };
-  return Object.values(languages).map((url) => ({
-    url,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    alternates: { languages },
-  }));
+  return [
+    {
+      url: 'https://jasondhaki-dev.vercel.app',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 1,
+    },
+  ]
 }
