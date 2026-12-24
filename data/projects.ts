@@ -86,7 +86,7 @@ export const projects: Project[] = [
     },
     image: '/jhunus_craft.png',
     resultUrl: 'https://jhunus-craft.vercel.app/',
-    repoUrl: 'https://github.com/jasondhaki/jhunus-crafts',
+    repoUrl: 'https://github.com/jasondhaki/jhunus-craft',
     processLog: [
       {
         stage: 'Schema',
